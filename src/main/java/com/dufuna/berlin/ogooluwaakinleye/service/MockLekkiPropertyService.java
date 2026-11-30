@@ -20,6 +20,12 @@ public class MockLekkiPropertyService implements LekkiPropertyService {
 
     @Override
     public LekkiProperty saveProperty(LekkiProperty property) {
+        if(property.getType() == null || property.getType().isBlank()){
+            throw new IllegalArgumentException("Type cannot be empty");
+        }
+        if(property.getNumberofBedrooms() < 0){
+            throw new IllegalArgumentException("Bedrooms cannot be negative");
+        }
         repository.save(property);
         return property;
     }
