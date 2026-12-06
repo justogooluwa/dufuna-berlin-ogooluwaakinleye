@@ -1,4 +1,4 @@
-package com.dufuna.berlin.ogooluwaakinleye.service;
+package com.dufuna.berlin.ogooluwaakinleye.lekki.service;
 
 import com.dufuna.berlin.ogooluwaakinleye.model.LekkiProperty;
 import java.util.List;

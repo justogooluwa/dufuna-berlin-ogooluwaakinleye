@@ -1,9 +1,8 @@
-
 package com.dufuna.berlin.ogooluwaakinleye.lekki;
 
 import com.dufuna.berlin.ogooluwaakinleye.model.LekkiProperty;
-import com.dufuna.berlin.ogooluwaakinleye.service.LekkiPropertyService;
-import com.dufuna.berlin.ogooluwaakinleye.service.MockLekkiPropertyService;
+import com.dufuna.berlin.ogooluwaakinleye.lekki.service.LekkiPropertyService;
+import com.dufuna.berlin.ogooluwaakinleye.lekki.service.MockLekkiPropertyService;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -19,17 +18,34 @@ public class MockLekkiPropertyApp {
         // Create multiple properties
         List<LekkiProperty> properties = new ArrayList<>();
 
-        properties.add(createProperty(1L, "Lekki Phase 1, Lagos",
-                "Duplex", "Ogooluwa Akinleye",
-                "A beautiful five bedroom duplex"));
 
-        properties.add(createProperty(2L, "Victoria Island, Lagos",
-                "Apartment", "John Doe",
-                "A modern luxury apartment"));
+        properties.add(createProperty(
+                1L,
+                "Lekki Phase 1, Lagos",
+                "Duplex",
+                "Ogooluwa Akinleye",
+                "A beautiful five bedroom duplex",
+                5, 2, 1, 5, 6
+        ));
 
-        properties.add(createProperty(3L, "Ikoyi, Lagos",
-                "Bungalow", "Jane Doe",
-                "A spacious family bungalow"));
+        properties.add(createProperty(
+                2L,
+                "Victoria Island, Lagos",
+                "Apartment",
+                "John Doe",
+                "A modern luxury apartment",
+                2, 1, 1, 2, 2
+        ));
+
+        properties.add(createProperty(
+                3L,
+                "Ikoyi, Lagos",
+                "Bungalow",
+                "Jane Doe",
+                "A spacious family bungalow",
+                3, 2, 1, 3, 4
+        ));
+
 
         // Save all properties using a for loop
         for (LekkiProperty property : properties) {
@@ -46,12 +62,14 @@ public class MockLekkiPropertyApp {
         System.out.println(retrievedProperty);
 
         // Update an existing property
+
         LekkiProperty updatedProperty = createProperty(
                 1L,
                 "Lekki Phase 1, Lagos",
                 "Luxury Duplex",
                 "Ogooluwa Akinleye",
-                "An upgraded luxury five bedroom duplex"
+                "An upgraded luxury five bedroom duplex",
+                5, 3, 2, 5, 6
         );
 
         propertyService.updateProperty(updatedProperty);
@@ -67,23 +85,29 @@ public class MockLekkiPropertyApp {
         }
     }
 
+
     private static LekkiProperty createProperty(
             Long id,
             String address,
             String type,
             String owner,
-            String description) {
+            String description,
+            int bedrooms,
+            int sittingRooms,
+            int kitchens,
+            int bathrooms,
+            int toilets) {
 
         LekkiProperty property = new LekkiProperty();
 
-        property.setPropertyID(id);
+        property.setPropertyId(id);
         property.setAddress(address);
         property.setType(type);
-        property.setNumberofBedrooms(5);
-        property.setNumberofSittingRooms(2);
-        property.setNumberofKitchens(1);
-        property.setNumberofBathtrooms(5);
-        property.setNumberofToilets(6);
+        property.setNumberOfBedrooms(bedrooms);
+        property.setNumberOfSittingRooms(sittingRooms);
+        property.setNumberOfKitchens(kitchens);
+        property.setNumberOfBathrooms(bathrooms);
+        property.setNumberOfToilets(toilets);
         property.setOwner(owner);
         property.setDescription(description);
         property.setValidFrom(LocalDate.of(2026, 1, 1));

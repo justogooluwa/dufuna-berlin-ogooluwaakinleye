@@ -1,4 +1,4 @@
-package com.dufuna.berlin.ogooluwaakinleye.service;
+package com.dufuna.berlin.ogooluwaakinleye.lekki.service;
 
 import com.dufuna.berlin.ogooluwaakinleye.model.LekkiProperty;
 import com.dufuna.berlin.ogooluwaakinleye.lekki.repository.SimpleLekkiPropertyRepository;
@@ -18,14 +18,25 @@ public class MockLekkiPropertyService implements LekkiPropertyService {
         this.repository = repository;
     }
 
-    @Override
-    public LekkiProperty saveProperty(LekkiProperty property) {
-        if(property.getType() == null || property.getType().isBlank()){
+    private void validateProperty(LekkiProperty property) {
+
+        if (property == null) {
+            throw new IllegalArgumentException("Property cannot be null");
+        }
+
+        if (property.getType() == null || property.getType().isBlank()) {
             throw new IllegalArgumentException("Type cannot be empty");
         }
-        if(property.getNumberofBedrooms() < 0){
+
+        if (property.getNumberOfBedrooms() < 0) {
             throw new IllegalArgumentException("Bedrooms cannot be negative");
         }
+    }
+
+    @Override
+    public LekkiProperty saveProperty(LekkiProperty property) {
+        validateProperty(property);
+
         repository.save(property);
         return property;
     }
@@ -42,6 +53,8 @@ public class MockLekkiPropertyService implements LekkiPropertyService {
 
     @Override
     public void updateProperty(LekkiProperty property) {
+        validateProperty(property);
+
         repository.update(property);
     }
 }

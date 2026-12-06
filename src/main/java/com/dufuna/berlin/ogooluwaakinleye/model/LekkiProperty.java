@@ -4,13 +4,14 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 public class LekkiProperty {
+
     private Long propertyId;
     private String address;
     private String type;
     private int numberOfBedrooms;
     private int numberOfSittingRooms;
     private int numberOfKitchens;
-    private int numberOfBathtrooms;
+    private int numberOfBathrooms;
     private int numberOfToilets;
     private String owner;
     private String description;
@@ -18,14 +19,13 @@ public class LekkiProperty {
     private LocalDate validTo;
 
     public LekkiProperty() {
-
     }
 
     public Long getPropertyId() {
         return propertyId;
     }
 
-    public void setPropertyID(Long propertyId) {
+    public void setPropertyId(Long propertyId) {
         this.propertyId = propertyId;
     }
 
@@ -45,43 +45,43 @@ public class LekkiProperty {
         this.type = type;
     }
 
-    public int getNumberofBedrooms() {
+    public int getNumberOfBedrooms() {
         return numberOfBedrooms;
     }
 
-    public void setNumberofBedrooms(int numberOfBedrooms) {
+    public void setNumberOfBedrooms(int numberOfBedrooms) {
         this.numberOfBedrooms = numberOfBedrooms;
     }
 
-    public int getNumberofSittingRooms() {
+    public int getNumberOfSittingRooms() {
         return numberOfSittingRooms;
     }
 
-    public void setNumberofSittingRooms(int numberOfSittingRooms) {
+    public void setNumberOfSittingRooms(int numberOfSittingRooms) {
         this.numberOfSittingRooms = numberOfSittingRooms;
     }
 
-    public int getNumberofKitchens() {
+    public int getNumberOfKitchens() {
         return numberOfKitchens;
     }
 
-    public void setNumberofKitchens(int numberOfKitchens) {
+    public void setNumberOfKitchens(int numberOfKitchens) {
         this.numberOfKitchens = numberOfKitchens;
     }
 
-    public int getNumberofBathtrooms() {
-        return numberOfBathtrooms;
+    public int getNumberOfBathrooms() {
+        return numberOfBathrooms;
     }
 
-    public void setNumberofBathtrooms(int numberOfBathtrooms) {
-        this.numberOfBathtrooms = numberOfBathtrooms;
+    public void setNumberOfBathrooms(int numberOfBathrooms) {
+        this.numberOfBathrooms = numberOfBathrooms;
     }
 
-    public int getNumberofToilets() {
+    public int getNumberOfToilets() {
         return numberOfToilets;
     }
 
-    public void setNumberofToilets(int numberOfToilets) {
+    public void setNumberOfToilets(int numberOfToilets) {
         this.numberOfToilets = numberOfToilets;
     }
 
@@ -120,13 +120,13 @@ public class LekkiProperty {
     @Override
     public String toString() {
         return "LekkiProperty{" +
-                "propertyID=" + propertyId +
+                "propertyId=" + propertyId +
                 ", address='" + address + '\'' +
                 ", type='" + type + '\'' +
                 ", numberOfBedrooms=" + numberOfBedrooms +
-                ", numberofSittingRooms=" + numberOfSittingRooms +
+                ", numberOfSittingRooms=" + numberOfSittingRooms +
                 ", numberOfKitchens=" + numberOfKitchens +
-                ", numberOfBathtrooms=" + numberOfBathtrooms +
+                ", numberOfBathrooms=" + numberOfBathrooms +
                 ", numberOfToilets=" + numberOfToilets +
                 ", owner='" + owner + '\'' +
                 ", description='" + description + '\'' +
@@ -139,12 +139,14 @@ public class LekkiProperty {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
+
         LekkiProperty that = (LekkiProperty) o;
+
         return Objects.equals(propertyId, that.propertyId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(propertyId);
+        return Objects.hash(propertyId);
     }
 }
