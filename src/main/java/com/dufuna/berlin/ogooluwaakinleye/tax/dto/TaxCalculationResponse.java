@@ -1,4 +1,3 @@
-
 package com.dufuna.berlin.ogooluwaakinleye.tax.dto;
 
 import java.math.BigDecimal;
