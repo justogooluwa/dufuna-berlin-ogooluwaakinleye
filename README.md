@@ -242,3 +242,185 @@ Through Sprint 6, I improved my understanding of:
 ## Conclusion
 
 Sprint 6 strengthened my understanding of Java application development, unit testing, and the Spring Framework. Building the Tax Calculator helped me apply these concepts in a practical project while improving my ability to write testable and maintainable applications.
+
+
+# Sprint 7: Spring REST APIs and Microservices
+
+## Sprint Overview
+
+Sprint 7 focused on understanding Spring REST APIs and how applications expose their functionality to external clients.
+
+Building on the tax calculator developed in Sprint 6, I extended the application by exposing the existing tax calculation service through REST API endpoints using Spring Boot.
+
+The objective was to allow external applications to submit income values and receive calculated tax results through HTTP requests.
+
+## Learning Objectives
+
+During this sprint, I learned:
+
+- The fundamentals of REST APIs.
+- How HTTP methods such as GET and POST work.
+- How Spring Boot simplifies REST API development.
+- How to expose business logic through REST endpoints.
+- How controllers communicate with service classes.
+- How to accept JSON requests and return JSON responses.
+- How to test REST APIs using Spring Boot Test and MockMvc.
+- The basic concepts and benefits of microservices architecture.
+
+## Implementation
+
+### 1. Reusing the Existing Tax Calculation Service
+
+Rather than creating a new tax calculator, I reused the `TaxCalculationService` developed in Sprint 6.
+
+The service remains responsible for:
+- Retrieving tax brackets from the database.
+- Identifying the applicable tax bracket.
+- Calculating the tax based on the applicable rate and base tax.
+- Returning the calculated tax as a `BigDecimal`.
+
+This separation ensures that the business logic stays independent of the REST API layer.
+
+### 2. Creating the REST Controller
+
+I implemented `TaxController.java` using Spring Boot's `@RestController` annotation.
+
+The controller exposes two endpoints:
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/tax/income` | Accepts income and calculates tax. |
+| GET | `/api/tax/brackets` | Retrieves all available tax brackets. |
+
+### 3. Tax Calculation API
+
+The POST endpoint accepts a JSON request containing the user's income.
+
+**Request:**
+
+```json
+{
+  "income": 50000
+}
+```
+
+The controller passes the income to the existing tax calculation service.
+
+**Example response:**
+
+```json
+{
+  "income": 50000,
+  "tax": 7862.81
+}
+```
+
+The API returns the calculated tax in JSON format.
+
+### 4. Retrieving Tax Brackets
+
+The GET endpoint:
+
+```http
+GET /api/tax/brackets
+```
+
+Returns the tax brackets stored in the database as a JSON array.
+
+### 5. Input Validation and Error Handling
+
+I implemented validation to prevent invalid income values from being processed.
+
+The application rejects:
+- Negative income values.
+- Missing income values.
+
+Invalid income requests return an HTTP `400 Bad Request` response.
+
+### 6. Integration Testing
+
+I created `TaxControllerIntegrationTest.java` to verify that the REST API works correctly within the Spring Boot application context.
+
+I used:
+
+- `@SpringBootTest` to load the Spring application context.
+- `@AutoConfigureMockMvc` to configure MockMvc.
+- `MockMvc` to simulate HTTP requests.
+- `jsonPath()` to verify values in JSON responses.
+- JUnit 5 to execute the tests.
+
+The controller integration tests cover:
+
+1. Successful tax calculation through the REST API.
+2. Rejection of negative income.
+3. Successful retrieval of tax brackets.
+
+I also retained the existing `TaxCalculationIntegrationTest.java` from Sprint 6 to verify database persistence and tax calculation.
+
+## Application Architecture
+
+The application follows a layered structure:
+
+```text
+External Client (Postman)
+          |
+          v
+     TaxController
+          |
+          v
+ TaxCalculationService
+          |
+          v
+ TaxBracketRepository
+          |
+          v
+       H2 Database
+```
+
+Each layer has a specific responsibility:
+
+- **Controller:** Handles incoming HTTP requests and returns responses.
+- **Service:** Contains the tax calculation business logic.
+- **Repository:** Communicates with the database.
+- **Database:** Stores the tax brackets.
+
+## Testing Results
+
+All tests were executed using Maven:
+
+```bash
+mvn clean test
+```
+
+**Test results:**
+
+- Total tests: 31
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build status: SUCCESS
+
+## Technologies and Tools Used
+
+- Java 17
+- Spring Boot 3.5.7
+- Spring Web
+- Spring Data JPA
+- H2 Database
+- JUnit 5
+- Spring Boot Test
+- MockMvc
+- Maven
+- IntelliJ IDEA
+- Postman
+
+## What I Learned
+
+Through Sprint 7, I gained practical experience in exposing existing Java business logic through REST APIs.
+
+I learned how to build REST endpoints with Spring Boot, handle HTTP requests, process JSON data, return appropriate HTTP responses, and validate API functionality through integration testing.
+
+I also strengthened my understanding of layered application architecture and how REST APIs allow different applications to communicate.
+
+This sprint extended my tax calculator from an application with internal business logic into an application whose functionality can be accessed through HTTP endpoints.
+
