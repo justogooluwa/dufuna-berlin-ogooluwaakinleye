@@ -25,7 +25,7 @@ public class TaxCalculationServiceImpl implements TaxCalculationService {
             throw new IllegalArgumentException("Income cannot be null or negative");
         }
 
-        List<TaxBracket> brackets = taxBracketRepository.findAll();
+        List<TaxBracket> brackets = getAllBrackets();
 
         TaxBracket applicableBracket = brackets.stream()
                 .filter(bracket ->
@@ -45,5 +45,10 @@ public class TaxCalculationServiceImpl implements TaxCalculationService {
         return applicableBracket.getBaseTax()
                 .add(additionalTax)
                 .setScale(2, RoundingMode.HALF_UP);
+    }
+
+    @Override
+    public List<TaxBracket> getAllBrackets() {
+        return taxBracketRepository.findAll();
     }
 }

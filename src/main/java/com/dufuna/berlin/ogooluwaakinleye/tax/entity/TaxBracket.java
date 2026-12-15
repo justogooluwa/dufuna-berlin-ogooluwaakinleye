@@ -11,15 +11,16 @@ public class TaxBracket {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal minimumIncome;
 
+    @Column(precision = 15, scale = 2)
     private BigDecimal maximumIncome;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 5, scale = 4)
     private BigDecimal taxRate;
 
-    @Column(nullable = false, precision = 7, scale = 4)
+    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal baseTax;
 
     public TaxBracket() {
