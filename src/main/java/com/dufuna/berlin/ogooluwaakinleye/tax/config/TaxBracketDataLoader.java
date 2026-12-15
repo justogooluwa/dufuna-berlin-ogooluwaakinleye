@@ -45,22 +45,22 @@ public class TaxBracketDataLoader {
                         new TaxBracket(
                                 new BigDecimal("37000.00"),
                                 new BigDecimal("90000.00"),
-                                new BigDecimal("0.3250"),
-                                new BigDecimal("3572.00")
+                                new BigDecimal("0.3300"),
+                                new BigDecimal("3572.81")
                         ),
 
                         new TaxBracket(
                                 new BigDecimal("90000.00"),
                                 new BigDecimal("180000.00"),
                                 new BigDecimal("0.3700"),
-                                new BigDecimal("20797.00")
+                                new BigDecimal("20797.49")
                         ),
 
                         new TaxBracket(
                                 new BigDecimal("180000.00"),
                                 null,
                                 new BigDecimal("0.4500"),
-                                new BigDecimal("54097.00")
+                                new BigDecimal("54097.12")
                         )
                 );
 

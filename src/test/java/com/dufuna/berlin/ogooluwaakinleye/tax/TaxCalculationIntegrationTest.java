@@ -49,7 +49,7 @@ class TaxCalculationIntegrationTest {
 
         assertEquals(
                 0,
-                new BigDecimal("0.3250")
+                new BigDecimal("0.3300")
                         .compareTo(bracket.getTaxRate())
         );
     }
@@ -64,7 +64,7 @@ class TaxCalculationIntegrationTest {
 
         assertEquals(
                 0,
-                new BigDecimal("7797.00")
+                new BigDecimal("7862.81")
                         .compareTo(actualTax)
         );
     }
@@ -77,17 +77,17 @@ class TaxCalculationIntegrationTest {
 
         assertTrue(brackets.stream().anyMatch(
                 b -> b.getBaseTax().compareTo(
-                        new BigDecimal("3572.00")) == 0
+                        new BigDecimal("3572.81")) == 0
         ));
 
         assertTrue(brackets.stream().anyMatch(
                 b -> b.getBaseTax().compareTo(
-                        new BigDecimal("20797.00")) == 0
+                        new BigDecimal("20797.49")) == 0
         ));
 
         assertTrue(brackets.stream().anyMatch(
                 b -> b.getBaseTax().compareTo(
-                        new BigDecimal("54097.00")) == 0
+                        new BigDecimal("54097.12")) == 0
         ));
     }
 }
