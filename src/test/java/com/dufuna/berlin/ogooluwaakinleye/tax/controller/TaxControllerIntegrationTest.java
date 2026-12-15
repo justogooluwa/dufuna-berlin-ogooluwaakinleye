@@ -29,7 +29,7 @@ class TaxControllerIntegrationTest {
     @Test
     void shouldCalculateTaxThroughRestApi() throws Exception {
 
-        mockMvc.perform(post("/api/tax/income")
+        mockMvc.perform(post("/api/tax/calculate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
@@ -44,9 +44,21 @@ class TaxControllerIntegrationTest {
     }
 
     @Test
+    void shouldCalculateTaxUsingGetRequest() throws Exception {
+
+        mockMvc.perform(get("/api/tax/calculate")
+                        .param("income", "50000"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(
+                        MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.income").value(50000))
+                .andExpect(jsonPath("$.tax").value(7862.81));
+    }
+
+    @Test
     void shouldRejectNegativeIncome() throws Exception {
 
-        mockMvc.perform(post("/api/tax/income")
+        mockMvc.perform(post("/api/tax/calculate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {

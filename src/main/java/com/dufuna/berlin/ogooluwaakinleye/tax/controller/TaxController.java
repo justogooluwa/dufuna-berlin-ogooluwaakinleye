@@ -21,21 +21,32 @@ public class TaxController {
         this.taxCalculationService = taxCalculationService;
     }
 
-    @PostMapping("/income")
+    // POST: Calculate tax using JSON
+    @PostMapping("/calculate")
     public TaxCalculationResponse calculateTax(
             @RequestBody TaxCalculationRequest request) {
 
         if (request == null || request.getIncome() == null) {
-            throw new IllegalArgumentException(
-                    "Income is required."
-            );
+            throw new IllegalArgumentException("Income is required.");
         }
 
-        BigDecimal income = request.getIncome();
+        return calculate(request.getIncome());
+    }
 
-        if (income.compareTo(BigDecimal.ZERO) < 0) {
+    // GET: Calculate tax using query parameter
+    @GetMapping("/calculate")
+    public TaxCalculationResponse calculateTaxByIncome(
+            @RequestParam BigDecimal income) {
+
+        return calculate(income);
+    }
+
+    // Shared calculation logic
+    private TaxCalculationResponse calculate(BigDecimal income) {
+
+        if (income == null || income.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException(
-                    "Income cannot be negative."
+                    "Income cannot be null or negative."
             );
         }
 
@@ -45,6 +56,7 @@ public class TaxController {
         return new TaxCalculationResponse(income, tax);
     }
 
+    // GET: Retrieve tax brackets
     @GetMapping("/brackets")
     public List<TaxBracket> getTaxBrackets() {
         return taxCalculationService.getAllBrackets();
@@ -54,8 +66,7 @@ public class TaxController {
     public ResponseEntity<String> handleInvalidIncome(
             IllegalArgumentException exception) {
 
-        return ResponseEntity
-                .badRequest()
+        return ResponseEntity.badRequest()
                 .body(exception.getMessage());
     }
 }
