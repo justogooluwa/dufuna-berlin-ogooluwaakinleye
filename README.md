@@ -242,3 +242,237 @@ Through Sprint 6, I improved my understanding of:
 ## Conclusion
 
 Sprint 6 strengthened my understanding of Java application development, unit testing, and the Spring Framework. Building the Tax Calculator helped me apply these concepts in a practical project while improving my ability to write testable and maintainable applications.
+
+
+# Sprint 7 – Tax Calculation REST API
+
+## Overview
+
+Sprint 7 focuses on **Spring REST APIs and Microservices**. The objective was to extend the Tax Calculator application developed in Sprint 6 by exposing its existing tax calculation functionality through REST API endpoints.
+
+The application allows users and external applications to submit income details and receive calculated tax results in JSON format.
+
+## Objectives
+
+- Extend the existing Sprint 6 Tax Calculator application.
+- Reuse the previously implemented tax calculation service.
+- Create REST API endpoints using Spring Boot.
+- Accept income through HTTP requests.
+- Return tax calculation results in JSON format.
+- Validate user input and handle invalid income.
+- Write integration tests for the REST API.
+
+## Technologies Used
+
+- Java 17
+- Spring Boot
+- Spring Web
+- Spring Data JPA
+- Hibernate
+- Maven
+- H2 Database
+- JUnit 5
+- Mockito
+- MockMvc
+
+## Project Structure
+
+```text
+tax/
+├── config/
+│   └── TaxBracketDataLoader.java
+├── controller/
+│   └── TaxController.java
+├── dto/
+│   ├── TaxCalculationRequest.java
+│   └── TaxCalculationResponse.java
+├── entity/
+│   └── TaxBracket.java
+├── repository/
+│   └── TaxBracketRepository.java
+└── service/
+    ├── TaxCalculationService.java
+    └── TaxCalculationServiceImpl.java
+```
+
+## API Endpoints
+
+The application exposes the following REST API endpoints:
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/tax/calculate` | Calculates tax using income submitted in a JSON request body. |
+| GET | `/api/tax/calculate?income=50000` | Calculates tax using an income query parameter. |
+| GET | `/api/tax/brackets` | Retrieves all available tax brackets. |
+
+## Example API Requests
+
+### 1. Calculate Tax Using POST
+
+**Endpoint:**
+
+```http
+POST http://localhost:8080/api/tax/calculate
+```
+
+**Request Body:**
+
+```json
+{
+  "income": 50000
+}
+```
+
+**Sample Response:**
+
+```json
+{
+  "income": 50000,
+  "tax": 7862.81
+}
+```
+
+### 2. Calculate Tax Using GET
+
+**Endpoint:**
+
+```http
+GET http://localhost:8080/api/tax/calculate?income=50000
+```
+
+This endpoint accepts income as a query parameter and returns the calculated tax.
+
+### 3. Retrieve Tax Brackets
+
+**Endpoint:**
+
+```http
+GET http://localhost:8080/api/tax/brackets
+```
+
+This endpoint returns the available tax brackets stored in the database.
+
+## Input Validation and Error Handling
+
+The API validates income before performing calculations.
+
+- Income is required.
+- Negative income values are rejected.
+- Invalid requests return HTTP `400 Bad Request`.
+- Successful requests return HTTP `200 OK`.
+
+## Running the Application
+
+### Prerequisites
+
+Ensure the following are installed:
+
+- Java JDK 17 or later
+- Apache Maven
+- IntelliJ IDEA or another Java IDE
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/justogooluwa/dufuna-berlin-ogooluwaakinleye
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd address
+```
+
+### Step 3: Clean and Build the Project
+
+Run:
+
+```bash
+mvn clean install
+```
+
+This command:
+
+- Removes previously generated build files.
+- Compiles the source code.
+- Runs the project's tests.
+- Packages the application.
+- Installs the built artifact into your local Maven repository if the build succeeds.
+
+### Step 4: Run the Spring Boot Application
+
+Run:
+
+```bash
+mvn spring-boot:run
+```
+
+This starts the Spring Boot application.
+
+By default, the application runs at:
+
+```text
+http://localhost:8080
+```
+
+### Step 5: Test the API
+
+Use Postman or another API testing tool to test the endpoints.
+
+For example:
+
+```http
+POST http://localhost:8080/api/tax/calculate
+```
+
+With JSON body:
+
+```json
+{
+  "income": 50000
+}
+```
+
+## Testing
+
+Integration tests were implemented using:
+
+- JUnit 5
+- Spring Boot Test
+- MockMvc
+
+The tests verify:
+
+1. Tax calculation through the POST endpoint.
+2. Tax calculation through the GET endpoint.
+3. Rejection of negative income.
+4. Retrieval of all tax brackets.
+
+Run all tests using:
+
+```bash
+mvn clean test
+```
+
+## Key Learning Outcomes
+
+Through Sprint 7, I learned how to:
+
+- Understand REST API architecture.
+- Build REST endpoints using Spring Boot.
+- Work with HTTP methods such as GET and POST.
+- Receive and process JSON request bodies using `@RequestBody`.
+- Handle query parameters using `@RequestParam`.
+- Return structured JSON responses.
+- Use `ResponseEntity` for HTTP responses.
+- Validate incoming API requests.
+- Handle exceptions in REST controllers.
+- Test REST endpoints using MockMvc.
+- Build and run Spring Boot applications using Maven.
+
+## Conclusion
+
+Sprint 7 provided practical experience in exposing existing business logic through REST APIs using Spring Boot. The Tax Calculator application now allows external clients to submit income details and retrieve tax calculations through HTTP requests.
+
+This sprint strengthened my understanding of backend API development and provided a foundation for learning how independently deployable services communicate in a microservices architecture.
+

@@ -8,6 +8,7 @@ import com.dufuna.berlin.ogooluwaakinleye.tax.service.TaxCalculationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -16,29 +17,48 @@ public class TaxController {
 
     private final TaxCalculationService taxCalculationService;
 
-    public TaxController(
-            TaxCalculationService taxCalculationService) {
-
+    public TaxController(TaxCalculationService taxCalculationService) {
         this.taxCalculationService = taxCalculationService;
     }
 
+    // POST: Calculate tax using JSON
     @PostMapping("/calculate")
     public TaxCalculationResponse calculateTax(
             @RequestBody TaxCalculationRequest request) {
 
-        var tax = taxCalculationService.calculateTax(
-                request.getIncome()
-        );
+        if (request == null || request.getIncome() == null) {
+            throw new IllegalArgumentException("Income is required.");
+        }
 
-        return new TaxCalculationResponse(
-                request.getIncome(),
-                tax
-        );
+        return calculate(request.getIncome());
     }
 
+    // GET: Calculate tax using query parameter
+    @GetMapping("/calculate")
+    public TaxCalculationResponse calculateTaxByIncome(
+            @RequestParam BigDecimal income) {
+
+        return calculate(income);
+    }
+
+    // Shared calculation logic
+    private TaxCalculationResponse calculate(BigDecimal income) {
+
+        if (income == null || income.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException(
+                    "Income cannot be null or negative."
+            );
+        }
+
+        BigDecimal tax =
+                taxCalculationService.calculateTax(income);
+
+        return new TaxCalculationResponse(income, tax);
+    }
+
+    // GET: Retrieve tax brackets
     @GetMapping("/brackets")
     public List<TaxBracket> getTaxBrackets() {
-
         return taxCalculationService.getAllBrackets();
     }
 
@@ -46,8 +66,7 @@ public class TaxController {
     public ResponseEntity<String> handleInvalidIncome(
             IllegalArgumentException exception) {
 
-        return ResponseEntity
-                .badRequest()
+        return ResponseEntity.badRequest()
                 .body(exception.getMessage());
     }
 }
